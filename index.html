@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Perdóname </title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    h1 {
+      font-size: 4.5em;
+      color: #fff;
+      margin-bottom: 30px;
+      animation: latido 1.5s infinite;
+    }
+    @keyframes latido {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    button {
+      margin: 10px;
+      padding: 15px 25px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: scale(1.1);
+    }
+    .si {
+      background-color: #ff4d6d;
+      color: white;
+    }
+    .no {
+      background-color: #fff;
+      color: #ff4d6d;
+      border: 2px solid #ff4d6d;
+    }
+    #mensajeFinal {
+      display: none;
+      font-size: 4.5em;
+      color: white;
+      margin-top: 20px;
+      animation: aparecer 2s ease-in-out;
+    }
+    @keyframes aparecer {
+      from { opacity: 0; transform: scale(0.5);}
+      to { opacity: 1; transform: scale(1);}
+    }
+  </style>
+</head>
+<body>
+  <h1 id="pregunta">¿Me perdonas mi niña por todo lo que paso ayer? 🥺</h1>
+  <div id="botones">
+    <button class="si" onclick="respuestaSi()">Sí 💖</button>
+    <button class="no" onclick="respuestaNo()">No 😒</button>
+  </div>
+  <p id="mensajeFinal">Sabia que me ibas a perdonar, y como premio te voy a comprar algo de comer, porque te amo, mi gordis. 💕🥺</p>
+
+  <script>
+    const pregunta = document.getElementById("pregunta");
+    const mensajeFinal = document.getElementById("mensajeFinal");
+    const botones = document.getElementById("botones");
+
+    let intentos = 0;
+    const frases = [
+      "¿Segura? 🥺",
+      "¿De verdad segura? 🥺",
+      "Segura segura? 💔",
+      "No me digas que no, por favor 🥹",
+      "Anda, di que sí, mi niña 💕",
+      "No seas mala, mi princesa 😭💘",
+      "Tu niño te ama mucho 🥺💞",
+      "tu niño te lo suplica 🥺🙌",
+      "perdonáme mi niña, shi? 🥹💕"
+    ];
+
+    function respuestaNo() {
+      if (intentos < frases.length) {
+        pregunta.textContent = frases[intentos];
+        intentos++;
+      } else {
+        pregunta.textContent = "Si aceptas te compro algo de comer, shi? 🥺💞";
+      }
+    }
+
+    function respuestaSi() {
+      pregunta.style.display = "none"; // ocultar la pregunta
+      botones.style.display = "none";  // ocultar los botones
+      mensajeFinal.style.display = "block"; // mostrar mensaje final
+    }
+  </script>
+</body>
+</html>
